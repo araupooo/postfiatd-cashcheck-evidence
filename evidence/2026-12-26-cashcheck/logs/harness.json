@@ -1,0 +1,309 @@
+{
+  "cases": [
+    {
+      "case": "format_required_fields_present",
+      "detail": "sfCheckID plus sfAmount satisfies the format",
+      "pass": true
+    },
+    {
+      "case": "format_missing_check_id_rejected",
+      "detail": "missing required sfCheckID is rejected at construction, with no TER (modelling label)",
+      "pass": true
+    },
+    {
+      "case": "format_both_optional_absent_still_format_ok",
+      "detail": "sfAmount and sfDeliverMin are both optional in the format, so neither present is format-ok and only own preflight rejects it",
+      "pass": true
+    },
+    {
+      "case": "gate_checks_off_tem_disabled",
+      "detail": "featureChecks off returns temDISABLED in generic preflight",
+      "pass": true
+    },
+    {
+      "case": "gate_off_precedes_invalid_flag_and_both_amounts",
+      "detail": "disabled feature masks an invalid flag and a both-fields preflight failure",
+      "pass": true
+    },
+    {
+      "case": "flags_zero_and_canonical_sig_pass_base_mask",
+      "detail": "no getFlagsMask override; zero flags and the universal tfFullyCanonicalSig bit pass the base mask",
+      "pass": true
+    },
+    {
+      "case": "flags_inner_batch_without_batch_feature_invalid",
+      "detail": "tfInnerBatchTxn passes the mask but is invalid without featureBatch; with it, it passes",
+      "pass": true
+    },
+    {
+      "case": "flags_low_bit_invalid",
+      "detail": "any non-universal flag bit returns temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "preflight_neither_amount_nor_deliver_min_tem_malformed",
+      "detail": "neither sfAmount nor sfDeliverMin returns temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preflight_both_amount_and_deliver_min_tem_malformed",
+      "detail": "both sfAmount and sfDeliverMin returns temMALFORMED, even when both values are valid",
+      "pass": true
+    },
+    {
+      "case": "preflight_zero_amount_tem_bad_amount",
+      "detail": "zero sfAmount returns temBAD_AMOUNT",
+      "pass": true
+    },
+    {
+      "case": "preflight_negative_deliver_min_tem_bad_amount",
+      "detail": "negative sfDeliverMin returns temBAD_AMOUNT",
+      "pass": true
+    },
+    {
+      "case": "preflight_illegal_native_mantissa_tem_bad_amount",
+      "detail": "native mantissa above cMaxNativeN is not legal net; exactly cMaxNativeN passes; issued currency skips the native bound",
+      "pass": true
+    },
+    {
+      "case": "preflight_bad_currency_tem_bad_currency",
+      "detail": "bad currency returns temBAD_CURRENCY",
+      "pass": true
+    },
+    {
+      "case": "preflight_bad_amount_precedes_bad_currency",
+      "detail": "illegal/non-positive amount is reported before bad currency; mutual exclusion is reported before both",
+      "pass": true
+    },
+    {
+      "case": "preflight_single_valid_field_passes",
+      "detail": "valid sfAmount alone and valid sfDeliverMin alone each pass own preflight",
+      "pass": true
+    },
+    {
+      "case": "preclaim_no_check_tec_no_entry",
+      "detail": "missing check entry returns tecNO_ENTRY",
+      "pass": true
+    },
+    {
+      "case": "preclaim_no_check_precedes_wrong_destination",
+      "detail": "check existence is checked before destination",
+      "pass": true
+    },
+    {
+      "case": "preclaim_wrong_destination_tec_no_permission",
+      "detail": "transaction account other than check destination returns tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "case": "preclaim_self_check_tec_internal",
+      "detail": "check source equal to destination returns tecINTERNAL",
+      "pass": true
+    },
+    {
+      "case": "preclaim_missing_src_or_dst_account_tec_no_entry",
+      "detail": "missing source or destination account entry returns tecNO_ENTRY",
+      "pass": true
+    },
+    {
+      "case": "preclaim_require_dest_tag_without_tag_tec_dst_tag_needed",
+      "detail": "lsfRequireDestTag destination and no sfDestinationTag on the check returns tecDST_TAG_NEEDED; a tag on the check, or no requirement, passes",
+      "pass": true
+    },
+    {
+      "case": "preclaim_expired_at_parent_close_edge_tec_expired",
+      "detail": "expiration equal to parent close time is expired (greater-or-equal comparison)",
+      "pass": true
+    },
+    {
+      "case": "preclaim_unexpired_and_absent_expiration_pass",
+      "detail": "expiration after parent close time, and absent expiration, both pass",
+      "pass": true
+    },
+    {
+      "case": "preclaim_expired_precedes_currency_mismatch",
+      "detail": "expiration is checked before currency/issuer/sendMax",
+      "pass": true
+    },
+    {
+      "case": "preclaim_currency_mismatch_tem_malformed",
+      "detail": "value currency different from sfSendMax currency returns temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issuer_mismatch_tem_malformed",
+      "detail": "value issuer different from sfSendMax issuer returns temMALFORMED, after the currency check",
+      "pass": true
+    },
+    {
+      "case": "preclaim_value_above_send_max_tec_path_partial",
+      "detail": "value above sfSendMax returns tecPATH_PARTIAL",
+      "pass": true
+    },
+    {
+      "case": "preclaim_value_equal_send_max_passes",
+      "detail": "value exactly equal to sfSendMax passes (strict greater-than)",
+      "pass": true
+    },
+    {
+      "case": "preclaim_insufficient_funds_tec_path_partial",
+      "detail": "value above available funds returns tecPATH_PARTIAL",
+      "pass": true
+    },
+    {
+      "case": "preclaim_native_increment_covers_shortfall",
+      "detail": "native value gets one reserve increment added to available funds; the same shortfall in issued currency gets no increment",
+      "pass": true
+    },
+    {
+      "case": "preclaim_funds_equal_available_passes",
+      "detail": "value exactly equal to available funds passes (strict greater-than)",
+      "pass": true
+    },
+    {
+      "case": "preclaim_native_skips_trust_line_block",
+      "detail": "native value never enters the trust-line block",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issuer_is_destination_skips_block",
+      "detail": "issuer equal to destination skips the whole block: an issuer can accept its own currency",
+      "pass": true
+    },
+    {
+      "case": "preclaim_no_trust_line_feature_off_tec_no_line",
+      "detail": "no destination trust line and featureCheckCashMakesTrustLine off returns tecNO_LINE",
+      "pass": true
+    },
+    {
+      "case": "preclaim_no_trust_line_feature_on_passes",
+      "detail": "no trust line but the feature on passes preclaim when issuer exists, no auth is required, and not frozen",
+      "pass": true
+    },
+    {
+      "case": "preclaim_no_issuer_tec_no_issuer",
+      "detail": "missing issuer account returns tecNO_ISSUER, checked after the trust-line gate",
+      "pass": true
+    },
+    {
+      "case": "preclaim_require_auth_no_trust_line_tec_no_auth",
+      "detail": "lsfRequireAuth issuer and no trust line returns tecNO_AUTH even with the makes-trust-line feature on",
+      "pass": true
+    },
+    {
+      "case": "preclaim_require_auth_unauthorized_tec_no_auth",
+      "detail": "existing but unauthorized trust line under lsfRequireAuth returns tecNO_AUTH",
+      "pass": true
+    },
+    {
+      "case": "preclaim_require_auth_authorized_passes",
+      "detail": "authorized trust line under lsfRequireAuth passes; without lsfRequireAuth, authorization is not consulted",
+      "pass": true
+    },
+    {
+      "case": "preclaim_frozen_destination_tec_frozen",
+      "detail": "frozen destination trust line returns tecFROZEN",
+      "pass": true
+    },
+    {
+      "case": "preclaim_auth_precedes_frozen",
+      "detail": "authorization failure is reported before freeze",
+      "pass": true
+    },
+    {
+      "case": "apply_missing_check_or_account_tec_failed_processing",
+      "detail": "check, source account, or destination account missing in doApply returns tecFAILED_PROCESSING with no effects",
+      "pass": true
+    },
+    {
+      "case": "apply_native_amount_success_effects",
+      "detail": "native sfAmount transfers exactly that amount, removes both directory links, owner count -1, erases the check, applies the sandbox",
+      "pass": true
+    },
+    {
+      "case": "apply_native_deliver_min_capped_by_send_max_or_liquid",
+      "detail": "native DeliverMin delivers min(sendMax, liquid) raised to at least DeliverMin: sendMax when liquid is ample (metadata under fix1623), liquid when liquid is the binding cap, DeliverMin at the liquid edge",
+      "pass": true
+    },
+    {
+      "case": "apply_native_deliver_min_above_liquid_tec_unfunded",
+      "detail": "native DeliverMin above liquid returns tecUNFUNDED_PAYMENT with no effects",
+      "pass": true
+    },
+    {
+      "case": "apply_native_amount_above_liquid_tec_unfunded",
+      "detail": "native sfAmount above liquid returns tecUNFUNDED_PAYMENT; exactly liquid passes",
+      "pass": true
+    },
+    {
+      "case": "apply_native_transfer_failure_passthrough",
+      "detail": "transfer helper failure is returned unchanged and no cleanup effects follow",
+      "pass": true
+    },
+    {
+      "case": "apply_iou_amount_flow_success_effects",
+      "detail": "issued-currency sfAmount tweaks the limit, runs flow non-partial, records delivered metadata when the makes-trust-line feature is on, then cleans up",
+      "pass": true
+    },
+    {
+      "case": "apply_iou_deliver_min_flow_target_half_max",
+      "detail": "issued-currency DeliverMin asks flow for half of cMaxValue at cMaxOffset, partial payment allowed",
+      "pass": true
+    },
+    {
+      "case": "apply_iou_deliver_min_below_min_tec_path_partial",
+      "detail": "flow output below DeliverMin returns tecPATH_PARTIAL; exactly DeliverMin passes",
+      "pass": true
+    },
+    {
+      "case": "apply_iou_flow_failure_passthrough",
+      "detail": "flow failure is returned unchanged before any cleanup",
+      "pass": true
+    },
+    {
+      "case": "apply_iou_create_trust_line_reserve_boundary",
+      "detail": "creating the trust line needs prior balance at least reserve(ownerCount+1): below returns tecNO_LINE_INSUF_RESERVE, exactly equal creates it",
+      "pass": true
+    },
+    {
+      "case": "apply_iou_trust_create_failure_passthrough",
+      "detail": "trust-line creation failure is returned unchanged",
+      "pass": true
+    },
+    {
+      "case": "apply_iou_no_trust_line_feature_off_tec_no_line",
+      "detail": "no trust line and feature off reaches the peek and returns tecNO_LINE in doApply",
+      "pass": true
+    },
+    {
+      "case": "apply_delivered_metadata_feature_matrix",
+      "detail": "native DeliverMin records metadata only under fix1623; issued DeliverMin records under fix1623 with feature off, and always with feature on; issued sfAmount records only with feature on",
+      "pass": true
+    },
+    {
+      "case": "apply_cleanup_dir_remove_failures_tef_bad_ledger",
+      "detail": "destination directory removal failure and owner directory removal failure each return tefBAD_LEDGER, before owner-count change and erase",
+      "pass": true
+    },
+    {
+      "case": "apply_self_branch_skips_transfer_still_erases",
+      "detail": "source equal to casher skips transfer and destination directory removal, but still removes the owner link, adjusts owner count -1, and erases the check",
+      "pass": true
+    },
+    {
+      "case": "flow_preflight_and_preclaim_failures_no_effects",
+      "detail": "both-fields preflight failure and expired-check preclaim failure propagate with no effects",
+      "pass": true
+    },
+    {
+      "case": "never_creates_check_or_raises_owner_count",
+      "detail": "no success effect creates a check or raises an owner count; every success erases the check exactly once",
+      "pass": true
+    }
+  ],
+  "digest": "ba4175e2fd52703638387276c43df3be54f5b62a272cd5557a5b34c11d6b5808",
+  "overall_pass": true,
+  "passed": 60,
+  "pin": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "total": 60
+}
